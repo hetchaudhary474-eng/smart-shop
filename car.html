@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Car City</title>
+<style>
+/* ek hi look: shehar ka map, neeche dashboard */
+:root{--bg:#10131a;--panel:#232936;--fg:#f6f3e8;--dim:#aab1c0;--yellow:#ffc928;--red:#d93a30;--green:#23a45a;color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;overflow:hidden;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+/* #app hamesha aada: phone seedha ho to poora game 90 degree ghumta hai */
+#wrap{position:relative;width:100%;height:100%;overflow:hidden}
+#app{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;border-radius:14px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.top{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px}
+.top span{background:var(--panel);border-radius:20px;padding:6px 10px;white-space:nowrap}
+button{font:inherit;color:var(--fg);background:var(--panel);border:0;border-radius:16px;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid var(--yellow)}
+.small{width:36px;height:32px;font-size:15px}
+#task{position:absolute;left:50%;top:48px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 340px);background:rgba(16,19,26,.8);border-radius:16px;padding:5px 12px;text-align:center;font-weight:700;color:var(--yellow);font-size:13px;line-height:1.35;pointer-events:none}
+#wheel{position:absolute;left:10px;bottom:8px;width:150px;height:150px;border-radius:50%;background:rgba(16,19,26,.45);touch-action:none;cursor:grab}
+#wheel svg{width:100%;height:100%;display:block}
+#gear{position:absolute;right:10px;bottom:162px;width:134px;height:44px;font-weight:800;font-size:14px}
+#gear.r{background:var(--yellow);color:var(--bg)}
+.pedal{position:absolute;font-weight:800;font-size:18px;border-bottom:7px solid rgba(0,0,0,.4)}
+#brake{background:var(--red);left:10px;bottom:170px;width:150px;height:62px}
+#gas{background:var(--green);right:10px;bottom:10px;width:134px;height:140px}
+.pedal.on{border-bottom-width:2px;filter:brightness(1.25)}
+#menu{position:absolute;inset:0;z-index:5;background:rgba(10,12,18,.9);display:flex;flex-direction:column;overflow:auto;padding:10px;text-align:center}
+#menu>div{margin:auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+h1{margin:0;font-size:30px;font-weight:900;font-style:italic;color:var(--yellow);line-height:1.15}
+p{margin:0;color:var(--dim);font-size:14px;line-height:1.5;max-width:440px}
+#grid{display:grid;grid-template-columns:repeat(5,52px);gap:8px}
+#grid button{height:54px;font-weight:800;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#grid small{font-size:9px;color:var(--yellow);letter-spacing:1px}
+#grid button:disabled{opacity:.45;cursor:default}
+.big{background:var(--yellow);color:var(--bg);font-size:18px;font-weight:800;padding:12px 34px;border-radius:40px}
+.link{padding:10px 20px}
+/* shuru me sirf naam: kala parda, 3 second baad hat jata hai */
+#intro{position:fixed;inset:0;z-index:20;background:#000;display:flex;align-items:center;justify-content:center;animation:bye .5s 2.5s forwards}
+#intro b{color:#fff;font-size:8vmax;white-space:nowrap}
+@media (orientation:portrait){#intro b{transform:rotate(90deg)}}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+body{margin:0;touch-action:manipulation}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="intro"><b>Het Chaudhary</b></div>
+<div id="wrap"><div id="app">
+  <canvas id="map"></canvas>
+  <div class="top">
+    <span id="lv">Level 1</span>
+    <span id="lives" aria-label="Bachi hui takkar">❤️❤️❤️</span>
+    <button class="small" id="sound" aria-label="Awaz chalu ya band">🔊</button>
+    <button class="small" id="pause" aria-label="Roko">⏸</button>
+  </div>
+  <div id="task"></div>
+  <button class="pedal" id="brake">BRAKE</button>
+  <div id="wheel" role="slider" aria-label="Steering" aria-valuemin="-135" aria-valuemax="135" aria-valuenow="0">
+    <svg viewBox="-80 -80 160 160">
+      <circle r="66" fill="none" stroke="#3a4254" stroke-width="22"/>
+      <circle r="76" fill="none" stroke="#8d96a8" stroke-width="3"/>
+      <path d="M-58 0H58M0 0V60" stroke="#8d96a8" stroke-width="15"/>
+      <circle r="22" fill="#232936" stroke="#8d96a8" stroke-width="4"/>
+      <rect x="-6" y="-78" width="12" height="24" rx="4" fill="#ffc928"/>
+    </svg>
+  </div>
+  <button id="gear">Gear: D (aage)</button>
+  <button class="pedal" id="gas">RACE</button>
+  <div id="menu"><div>
+    <h1 id="title">CAR PARKING CITY</h1>
+    <p id="info"></p>
+    <div id="grid"></div>
+    <button class="big" id="go"></button>
+    <button class="link" id="list">Sab level</button>
+  </div></div>
+</div></div>
+<script src="car-1.js"></script>
+<script src="car-2.js"></script>
+</body>
+</html>
