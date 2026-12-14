@@ -1,24 +1,48 @@
 {
   "items": [
     {
-      "n": "Patang (10 ka set)",
-      "p": 60
+      "c": 0,
+      "n": "Patang (20 ka set)",
+      "p": 100,
+      "out": false,
+      "img": "images/1797254421309-8312.jpg"
     },
     {
+      "c": 1,
       "n": "Firki 5000 m",
-      "p": 1000
+      "p": 1000,
+      "out": false,
+      "img": ""
     },
     {
+      "c": 1,
       "n": "Cotton manja",
-      "p": 700
+      "p": 700,
+      "out": false,
+      "img": ""
     },
     {
+      "c": 4,
       "n": "Cap",
-      "p": 70
+      "p": 70,
+      "out": false,
+      "img": ""
     },
     {
+      "c": 3,
       "n": "Chashma",
-      "p": 30
+      "p": 30,
+      "out": false,
+      "img": ""
+    },
+    {
+      "c": 0,
+      "n": "20 ka set",
+      "p": 100,
+      "out": false,
+      "img": ""
     }
-  ]
+  ],
+  "offer": "",
+  "phone": ""
 }
